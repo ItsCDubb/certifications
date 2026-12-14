@@ -1,69 +1,193 @@
-# Certifications
+# Certifications & Applied Learning
 
-A version-controlled knowledge base for certifications, practical insights, workflows, experiments, and reusable patterns.
+A version-controlled knowledge base for professional certifications, structured learning, technical notes, practical exercises, experiments, and reusable implementation patterns.
+
+This repository records both **what I learn** and **how I apply it**. Certifications provide structure and validation; the notes, exercises, and projects capture the practical knowledge developed along the way.
 
 ## Purpose
 
-This repository documents and organizes what I learn across AI certification programs—not just course notes, but the practical application of those concepts.
+The goal is to build a durable, searchable body of knowledge across technology disciplines, including:
 
-The objective is to transform learning into repeatable systems that can be applied to consulting, software engineering, automation, and AI strategy.
+- **Data Analytics:** working with data to answer questions, identify patterns, communicate findings, and support better decisions.
+- **Artificial Intelligence:** understanding AI capabilities, limitations, practical use cases, and responsible implementation.
+- **Machine Learning & Data Science:** developing an understanding of statistical methods, predictive techniques, model evaluation, and data-driven systems.
+- **Software Engineering & Technology:** documenting engineering concepts, tools, architectures, and implementation practices.
+- **Cloud & Infrastructure:** learning the platforms and systems used to build, deploy, integrate, and operate technology solutions.
+- **Automation & Integration:** identifying repeatable processes and applying technology to make them more reliable and efficient.
 
-## Repository Structure
+The repository can grow into additional disciplines as learning goals evolve. Its organization should reflect the work being done rather than force every subject into an AI-only structure.
 
+## What This Repository Contains
+
+The repository is intended to hold several kinds of material:
+
+| Category | What it captures |
+|---|---|
+| Certifications | Course progress, completion records, credentials, and supporting information |
+| Learning notes | Concepts, explanations, terminology, and important takeaways |
+| Practical exercises | Exercises completed while learning, including the approach and results |
+| Data analysis | Data preparation, exploration, analysis, visualization, and interpretation |
+| Projects & experiments | Applied work that tests concepts against practical problems |
+| Workflows | Repeatable processes, methods, and technical procedures |
+| Resources | Useful references, documentation, datasets, and learning materials |
+| Reusable patterns | Techniques and approaches that can be applied in future work |
+
+Not every certification needs every category. Documentation should match the actual course and work completed.
+
+## Repository Organization
+
+Top-level directories organize learning by subject area or provider, depending on the material:
+
+```text
+Certifications/
+├── README.md
+├── Data Analytics/
+├── Anthropic/
+├── Google/
+├── Microsoft/
+├── NVIDIA/
+├── OpenAI/
+└── Shared/
 ```
-Data Analytics/
-Anthropic/
-Google/
-Microsoft/
-NVIDIA/
-OpenAI/
-Shared/
-```
 
-## Course Structure
+- **Subject directories** organize work that spans providers or belongs to a broader discipline.
+- **Provider directories** organize certifications and learning material associated with a specific organization.
+- **Shared/** contains knowledge, references, and reusable material that applies across multiple subjects or certifications.
 
-Each certification follows a consistent structure to make information easy to find and maintain.
+As the repository grows, directories can be added or reorganized when doing so makes the material easier to navigate.
 
-```
+## Certification Structure
+
+Each certification or substantial course should have its own directory. Use a structure appropriate to the course rather than requiring every course to follow an identical template.
+
+A suggested starting point:
+
+```text
 Certification/
 ├── README.md
-├── 01 - Module.md
-├── 02 - Module.md
-├── 03 - Module.md
-├── 04 - Module.md
-├── 05 - Module.md
+├── 01 - Module Name.md
+├── 02 - Module Name.md
+├── 03 - Module Name.md
+├── exercises/
+├── projects/
+├── datasets/
+├── notebooks/
 └── images/
 ```
 
-## Knowledge Categories
+Not every directory is required. Create only what the course or practical work needs.
 
-- Certifications
-- Prompts
-- Workflows
-- Experiments
-- Resources
-- Best Practices
+The certification-level README should explain:
 
-## Repository Standards
+- Certification or course name and issuing organization.
+- Course or certification objectives.
+- Current status and completion information, when applicable.
+- Modules or major subject areas.
+- Tools, platforms, and technologies used.
+- Practical exercises and projects.
+- Relevant resources and references.
+- Key takeaways and areas for further study.
 
-- One certification per directory.
-- One lesson per Markdown document whenever practical.
-- Images are stored in an `images/` folder beside the related documentation.
-- Notes focus on practical application rather than copying course material.
-- Every certification should include personal insights and real-world implementation ideas.
+## Data Analytics Learning & Practice
+
+Data Analytics is a core area of this repository. Documentation should capture the complete analytical process—not just the use of a particular tool.
+
+Where relevant to the course or project, that process includes:
+
+1. **Problem definition:** understand the question, business context, objectives, and decisions the analysis needs to support.
+2. **Data acquisition:** identify data sources, understand how data was collected, and assess whether it is appropriate for the question.
+3. **Data understanding:** inspect structure, fields, types, distributions, relationships, and data quality.
+4. **Data cleaning and preparation:** address missing values, duplicates, inconsistencies, formatting issues, and other quality concerns; document important decisions.
+5. **Data exploration:** use summaries, queries, comparisons, and visual exploration to identify patterns and generate questions.
+6. **Analysis:** apply appropriate analytical and statistical methods to investigate the problem.
+7. **Visualization:** select charts, tables, and other representations that make the findings understandable.
+8. **Interpretation and communication:** explain what the results mean, what they do not establish, and how they relate to the original question.
+9. **Recommendations and next steps:** identify practical implications, limitations, and opportunities for further analysis.
+
+The exact workflow will vary by project. Not every analysis requires every stage, and the method should be selected based on the problem and the available data.
+
+### Tools and Technologies
+
+Record the tools actually used in each course or project. Depending on the work, these may include:
+
+- Spreadsheets and spreadsheet-based analysis.
+- SQL and relational databases.
+- Python and data analysis libraries.
+- R and statistical computing tools.
+- Data visualization and business intelligence platforms.
+- Notebooks, query environments, and reporting tools.
+
+This is an illustrative list, not a required technology stack. The objective is to understand the analytical concepts and choose tools that are appropriate to the task.
+
+### Data Analysis Documentation Standards
+
+When documenting an analysis:
+
+- State the question or problem being investigated.
+- Identify the source and context of the data.
+- Describe relevant assumptions and data-quality issues.
+- Explain transformations and cleaning decisions.
+- Preserve the reasoning behind analytical choices.
+- Include relevant queries, formulas, code, or methodology.
+- Distinguish observed results from interpretation.
+- Document limitations and potential sources of bias.
+- Connect findings to the original question.
+- Make the work reproducible where practical.
+
+Do not commit confidential, personally identifiable, or otherwise sensitive data. Use appropriately anonymized, synthetic, or public datasets when possible, and respect the terms governing any dataset or source material.
+
+## Documentation Standards
+
+- Keep one certification or substantial course per directory.
+- Use one Markdown document per module or lesson when practical.
+- Give files descriptive names and use consistent numbering for ordered modules.
+- Store images in an `images/` directory alongside the documentation they support.
+- Keep exercises, notebooks, datasets, and project outputs with the relevant course or project.
+- Prefer explanations in your own words over copied course material.
+- Link to original sources when referencing external material.
+- Record the tools and methods actually used; do not imply experience with tools that were not used.
+- Separate course content from personal observations, experiments, and conclusions.
+- Document practical results, including unsuccessful approaches when they provide useful lessons.
+
+## How Knowledge Should Be Captured
+
+For each important concept, aim to answer:
+
+- **What is it?** Define the concept in clear language.
+- **Why does it matter?** Explain the problem it addresses.
+- **How does it work?** Capture the underlying method or process.
+- **When should it be used?** Identify suitable situations and constraints.
+- **What are its limitations?** Document assumptions, trade-offs, and failure conditions.
+- **How can it be applied?** Include an exercise, example, workflow, or practical use case where appropriate.
+
+The goal is understanding and application, not simply accumulating notes.
 
 ## Guiding Principles
 
-- Learn by building.
-- Document what works.
-- Test assumptions.
+- Learn by doing.
+- Understand the problem before choosing the tool.
+- Prefer evidence over assumptions.
+- Document decisions, not just procedures.
+- Test concepts against practical examples.
+- Make analysis reproducible where practical.
+- Communicate findings clearly and honestly.
+- Respect data privacy, security, and source requirements.
+- Build reusable knowledge rather than disposable course notes.
 - Improve through iteration.
-- Build systems, not just notes.
 
-## Vision
+## Long-Term Vision
 
-This repository exists to create an open, reusable knowledge base for AI professionals.
+This repository is a growing record of professional development and applied technical knowledge.
 
-Rather than collecting certificates, the goal is to capture practical experience, document repeatable workflows, and build a body of knowledge that benefits both the Lumetis team and the broader AI community.
+A completed certification is one milestone. The more valuable outcome is the ability to explain a concept, apply it to a real problem, evaluate the result, and reuse what works.
 
-Knowledge should compound over time. Every certification, experiment, and implementation should make the repository more valuable than it was before.
+Over time, the repository should make it easier to:
+
+- Trace the progression of skills and knowledge.
+- Revisit concepts without repeating entire courses.
+- Connect ideas across disciplines.
+- Apply analytical and technical methods to practical problems.
+- Build a library of documented workflows and reusable approaches.
+- Demonstrate learning through practical work as well as credentials.
+
+**The objective is not to collect certificates. It is to turn learning into capability.**
