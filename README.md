@@ -92,6 +92,41 @@ The certification-level README should explain:
 
 Data Analytics is a core area of this repository. Documentation should capture the complete analytical process—not just the use of a particular tool.
 
+### Current Learning Program: 2026 Data Analyst Bootcamp
+
+The current Data Analytics learning path is the **2026 FREE Data Analyst Bootcamp [24 Hours+] for FREE | SQL, Excel, Python, Power BI, GitHub, AWS**, created by Alex The Analyst (Alex Freberg).
+
+- Course: [2026 FREE Data Analyst Bootcamp](https://www.youtube.com/watch?v=cnjhHZNJEDk)
+- Instructor: Alex The Analyst
+- Video length: approximately 28 hours and 41 minutes.
+- Suggested pace: approximately six weeks when following the course schedule.
+- Supporting materials: [Instructor's GitHub repositories](https://github.com/AlexTheAnalyst?tab=repositories).
+
+The bootcamp covers the following subjects and practical career activities:
+
+| Subject | Learning focus |
+|---|---|
+| Data Fundamentals | Data concepts, types, metrics, KPIs, and the analytical process |
+| MySQL | Relational databases, SQL queries, and working with structured data |
+| Microsoft Excel | Spreadsheet-based analysis, data cleaning, formulas, and visualization |
+| Tableau | Data visualization and business intelligence |
+| Microsoft Power BI | Reporting, dashboards, and business intelligence |
+| Python | Programming fundamentals applied to data work |
+| Pandas | Data manipulation and analysis in Python |
+| Git & GitHub | Version control and managing a portfolio of work |
+| Portfolio Website | Presenting projects and analytical work |
+| Resume & Interviews | Communicating skills and preparing for technical interviews |
+| Microsoft Azure | Cloud platform concepts and services |
+| Amazon Web Services (AWS) | Cloud platform concepts and services |
+| Databricks | Data and analytics platform concepts |
+| R Programming | Statistical programming and data analysis |
+| LinkedIn | Professional presence and job-search practices |
+
+The course is a broad introduction, not a claim of mastery in every listed tool. Record progress and practical ability separately for each subject. Add notes, exercises, and projects as they are completed rather than treating watching a lesson as proof of proficiency.
+
+The instructor has also mentioned possible future additions such as Alteryx, Snowflake, PostgreSQL, DuckDB, and statistics. These are not part of the current published bootcamp scope and should only be added to the learning plan if and when those lessons become available.
+
+
 Where relevant to the course or project, that process includes:
 
 1. **Problem definition:** understand the question, business context, objectives, and decisions the analysis needs to support.
