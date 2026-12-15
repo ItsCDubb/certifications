@@ -27,6 +27,9 @@ Queries created during exercises should be saved separately so they can be revie
 1. [SQL Statements and Syntax](Fundamentals/01%20-%20SQL%20Statements%20and%20Syntax.md)
 2. [Databases and Tables](Fundamentals/02%20-%20Databases%20and%20Tables.md)
 3. [SELECT and FROM](Fundamentals/03%20-%20SELECT%20and%20FROM.md)
+4. [WHERE](Fundamentals/04%20-%20WHERE.md)
+5. [GROUP BY and ORDER BY](Fundamentals/05%20-%20GROUP%20BY%20and%20ORDER%20BY.md)
+6. [HAVING vs. WHERE](Fundamentals/06%20-%20HAVING%20vs%20Where%20.md)
 
 ## Exercises
 
