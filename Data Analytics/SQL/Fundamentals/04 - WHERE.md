@@ -26,14 +26,14 @@ This returns all columns for employees whose `age` value is 44.
 
 Comparison operators compare values and determine whether a condition is true.
 
-| Operator | Meaning | Example |
-|---|---|---|
-| `=` | Equal to | `age = 44` |
-| `!=` | Not equal to | `age != 44` |
-| `>` | Greater than | `age > 30` |
-| `<` | Less than | `age < 30` |
-| `>=` | Greater than or equal to | `age >= 30` |
-| `<=` | Less than or equal to | `age <= 30` |
+| Operator | Meaning                  | Example     |
+| -------- | ------------------------ | ----------- |
+| `=`      | Equal to                 | `age = 44`  |
+| `!=`     | Not equal to             | `age != 44` |
+| `>`      | Greater than             | `age > 30`  |
+| `<`      | Less than                | `age < 30`  |
+| `>=`     | Greater than or equal to | `age >= 30` |
+| `<=`     | Less than or equal to    | `age <= 30` |
 
 These are called **comparison operators**. They are not ternary operators.
 
@@ -84,10 +84,10 @@ The pattern is written as a text string in quotation marks.
 
 Two common wildcard characters are:
 
-| Wildcard | Meaning |
-|---|---|
-| `%` | Zero or more characters |
-| `_` | Exactly one character |
+| Wildcard | Meaning                 |
+| -------- | ----------------------- |
+| `%`      | Zero or more characters |
+| `_`      | Exactly one character   |
 
 For example:
 
