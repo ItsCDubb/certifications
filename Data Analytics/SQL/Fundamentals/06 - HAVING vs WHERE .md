@@ -12,13 +12,13 @@ The distinction matters when you want to filter records first and then summarize
 Imagine the `employee_demographics` table contains these example records:
 
 | Gender | Age |
-| ------ | ---:|
-| Female | 25 |
-| Female | 35 |
-| Female | 45 |
-| Male   | 30 |
-| Male   | 40 |
-| Male   | 50 |
+| ------ | --- |
+| Female | 25  |
+| Female | 35  |
+| Female | 45  |
+| Male   | 30  |
+| Male   | 40  |
+| Male   | 50  |
 
 To calculate the average age for each gender, but only include employees older than 30:
 
@@ -36,18 +36,18 @@ The `WHERE` condition is applied to individual rows first. The records for ages 
 The remaining example records are:
 
 | Gender | Age |
-| ------ | ---:|
-| Female | 35 |
-| Female | 45 |
-| Male   | 40 |
-| Male   | 50 |
+| ------ | --: |
+| Female |  35 |
+| Female |  45 |
+| Male   |  40 |
+| Male   |  50 |
 
 MySQL then groups those rows by gender and calculates the average:
 
 | Gender | Average age |
-| ------ | ----------:|
-| Female | 40 |
-| Male   | 45 |
+| ------ | ----------: |
+| Female |          40 |
+| Male   |          45 |
 
 The important point: `WHERE age > 30` does not filter the average. It filters which employee records are allowed to contribute to the average.
 
@@ -67,9 +67,9 @@ HAVING AVG(age) >= 40;
 This time, all example records are grouped first:
 
 | Gender | Average age |
-| ------ | ----------:|
-| Female | 35 |
-| Male   | 40 |
+| ------ | ----------: |
+| Female |          35 |
+| Male   |          40 |
 
 Then `HAVING AVG(age) >= 40` filters the grouped results. Only the Male group remains.
 
@@ -130,10 +130,10 @@ HAVING AVG(age) > 40
 
 ## WHERE vs. HAVING
 
-| Clause | Filters | Typical conditions |
-| ------ | ------- | ------------------ |
-| `WHERE` | Individual rows | `age > 30`, `gender = 'Female'` |
-| `HAVING` | Groups | `AVG(age) > 40`, `COUNT(*) >= 2` |
+| Clause   | Filters         | Typical conditions               |
+| -------- | --------------- | -------------------------------- |
+| `WHERE`  | Individual rows | `age > 30`, `gender = 'Female'`  |
+| `HAVING` | Groups          | `AVG(age) > 40`, `COUNT(*) >= 2` |
 
 ## Simplified logical query order
 
