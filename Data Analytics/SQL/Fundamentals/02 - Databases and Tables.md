@@ -26,6 +26,10 @@ For example, an employee table might contain columns for an employee's first nam
 
 In MySQL, the `USE` statement selects which database is the default for subsequent statements on the current connection.
 
+`USE` is supported by MySQL, but it is not part of standard SQL. It is a database-system-specific statement, so commands and methods for selecting a database can differ between database management systems.
+
+DBeaver does not interpret `USE` itself. DBeaver is the SQL client that sends the statement to the connected database server; the MySQL server processes it and changes the default database for that connection.
+
 ```sql
 USE Parks_and_Recreation;
 ```
