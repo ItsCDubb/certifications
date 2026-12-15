@@ -47,13 +47,13 @@ This still calculates a separate average for each gender group, but it does not 
 
 Aggregate functions calculate a value from the rows in a group.
 
-| Function | Purpose |
-|---|---|
-| `COUNT(*)` | Counts the rows in the group |
+| Function      | Purpose                                   |
+| ------------- | ----------------------------------------- |
+| `COUNT(*)`    | Counts the rows in the group              |
 | `AVG(column)` | Calculates the average of non-NULL values |
-| `MAX(column)` | Returns the highest value |
-| `MIN(column)` | Returns the lowest value |
-| `SUM(column)` | Adds the values together |
+| `MAX(column)` | Returns the highest value                 |
+| `MIN(column)` | Returns the lowest value                  |
+| `SUM(column)` | Adds the values together                  |
 
 For example:
 
@@ -206,10 +206,10 @@ Only positions that correspond to expressions in the `SELECT` list are valid. In
 
 ## GROUP BY vs. ORDER BY
 
-| Clause | What it does |
-|---|---|
+| Clause     | What it does                                                        |
+| ---------- | ------------------------------------------------------------------- |
 | `GROUP BY` | Combines rows with matching group values for aggregate calculations |
-| `ORDER BY` | Sorts the rows returned by the query |
+| `ORDER BY` | Sorts the rows returned by the query                                |
 
 A useful way to remember the difference:
 
