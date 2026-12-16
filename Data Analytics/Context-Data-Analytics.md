@@ -4,24 +4,33 @@
 
 **Last updated:** 12-16-2026
 **Active workstream:** Alex The Analyst — Data Analyst Bootcamp (MySQL)
-**Current lesson:** MySQL JOINs
-**Status:** Classroom environment started; ready to continue the JOINs lesson.
+**Current lesson:** MySQL JOINs — INNER, LEFT, RIGHT, and SELF JOIN
+**Status:** Classroom environment is running. The JOINs lesson is underway; the four JOIN types have been introduced and their row-selection behavior reviewed. No formal practice exercises have yet been completed in the Intermediate JOINs document.
 
 ### Data Analytics coursework
 
-- Following the **Alex The Analyst Data Analyst Bootcamp**.
-- Currently working through MySQL, having covered basic SELECT queries, WHERE conditions, comparison operators, LIKE, GROUP BY, aggregate functions, ORDER BY, LIMIT, and the distinction between WHERE and HAVING.
-- The current lesson/workstream is **MySQL JOINs**.
+- Following the Alex The Analyst Data Analyst Bootcamp, using the bite-sized 2023 lesson playlist as the primary lesson structure and the 2026 bootcamp as supplementary curriculum.
+- Currently working through MySQL Intermediate topics.
+- Beginner SQL topics covered include statements and syntax, databases and tables, SELECT/FROM, WHERE, comparison operators, LIKE, GROUP BY, aggregate functions, ORDER BY, HAVING vs. WHERE, LIMIT, and aliasing.
+- Current topic: JOINs — INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN.
+- JOINs learning so far:
+  - A JOIN combines rows from tables using a relationship defined by an ON condition.
+  - INNER JOIN returns rows with matching join-key values in both tables.
+  - LEFT JOIN preserves every row from the left table and supplies NULL for unmatched right-side columns.
+  - RIGHT JOIN preserves every row from the right table and supplies NULL for unmatched left-side columns.
+  - SELF JOIN joins one table to another reference of itself, typically using aliases to distinguish the two roles.
+  - The left and right sides are determined by table order in the query.
+- A recent syntax issue was caused by omitting the semicolon after USE Parks_and_Recreation. The JOIN syntax itself was valid. In MySQL, the semicolon terminates the USE statement before the following SELECT.
+- The classroom tables used for JOIN practice are employee_demographics and employee_salary. Do not assume illustrative sample rows or columns (such as manager_id) exist in the actual dataset unless verified.
 - Learning approach: understand what each clause does and why, rather than memorizing query patterns. Explain misunderstandings directly and with simple examples when useful.
-- The classroom database is `Parks_and_Recreation`; the employee tables used in earlier exercises include `employee_demographics` and `employee_salary`.
-- Continue from the JOINs lesson. Do not restart earlier lessons unless requested.
+- Document only concepts that have actually been covered. Preserve the reasoning, examples, mistakes, and corrections that helped understanding; do not prematurely write future lessons.
 
 ### Classroom MySQL environment
 
-**Container:** `alex-mysql`  
+**Container:** alex-mysql  
 **Runtime:** Podman (rootless)  
-**Database:** `Parks_and_Recreation`  
-**Host port mapping:** `127.0.0.1:3306:3306`
+**Database:** Parks_and_Recreation  
+**Host port mapping:** 127.0.0.1:3306:3306
 
 #### Start the environment after shutting down the computer
 
@@ -38,7 +47,7 @@ podman start alex-mysql
 podman ps
 ```
 
-The `alex-mysql` container should appear in the output of `podman ps`.
+The alex-mysql container should appear in the output of podman ps.
 
 #### Connect to MySQL
 
@@ -46,7 +55,7 @@ The `alex-mysql` container should appear in the output of `podman ps`.
 podman exec -it alex-mysql mysql -uroot -p
 ```
 
-Enter the MySQL root password when prompted. The `-p` option prompts securely; do not omit it.
+Enter the MySQL root password when prompted. The -p option prompts securely; do not omit it.
 
 #### Select and verify the classroom database
 
@@ -66,13 +75,13 @@ exit;
 
 #### Useful recovery checks
 
-If `podman start alex-mysql` reports that the container is already running, do not try to start a second container. Check it with:
+If podman start alex-mysql reports that the container is already running, do not try to start a second container. Check it with:
 
 ```bash
 podman ps -a --filter name=alex-mysql
 ```
 
-If the container is stopped, start the existing container with `podman start alex-mysql`. Do not recreate it or remove its volume as a routine startup step; the existing container and its database storage should be preserved.
+If the container is stopped, start the existing container with podman start alex-mysql. Do not recreate it or remove its volume as a routine startup step; the existing container and its database storage should be preserved.
 
 <!-- ================= END CURRENT STATE ================= -->
 
@@ -6305,3 +6314,66 @@ The important things I'll carry forward:
 And one detail I'll keep in mind: the older Conversation Context contains historical environment information. The Current State is the authority for your present setup.
 
 **We're caught up.** When you're ready, we can start learning JOINs from the ground up. No need to update anything else before we begin. 📚
+
+
+## Me:
+
+I'm working on an INNER JOIN right now; this is very interesting stuff.
+
+## ChatGPT:
+
+We introduced JOINs using two illustrative tables, employee_demographics and employee_salary, to understand which records survive when tables are combined. The example showed that an INNER JOIN keeps only matching employee IDs in both tables.
+
+## Me:
+
+Can you explain to me why this query is wrong?
+
+```sql
+USE Parks_and_Recreation
+SELECT *
+FROM employee_demographics
+INNER JOIN employee_salary
+    ON employee_demographics.employee_id = employee_salary.employee_id;
+```
+
+MySQL returned error 1064 near SELECT on line 2.
+
+## ChatGPT:
+
+The JOIN itself was valid. The syntax error was caused by the missing semicolon after USE Parks_and_Recreation. MySQL needs the semicolon to terminate the USE statement before starting the next SELECT.
+
+Corrected query:
+
+```sql
+USE Parks_and_Recreation;
+
+SELECT *
+FROM employee_demographics
+INNER JOIN employee_salary
+    ON employee_demographics.employee_id = employee_salary.employee_id;
+```
+
+The error pointed at line 2 because MySQL interpreted the SELECT as if it were continuing the preceding USE statement.
+
+## Me:
+
+I'm learning about INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN.
+
+## ChatGPT:
+
+We reviewed the four JOIN types using illustrative data:
+
+- INNER JOIN: returns only rows with matching join-key values in both tables.
+- LEFT JOIN: returns every row from the left table, plus matching rows from the right; unmatched right-side columns are NULL.
+- RIGHT JOIN: returns every row from the right table, plus matching rows from the left; unmatched left-side columns are NULL.
+- SELF JOIN: joins a table to another reference of itself, using aliases to distinguish the roles.
+
+The central idea is that a JOIN determines how records from related tables are combined and which records remain in the result. LEFT and RIGHT refer to the order of the tables in the query. The example data was illustrative, not verified output from the classroom database.
+
+## Me:
+
+Can you update the Context-Data-Analytics.md with the latest information and update the Current State as well. I'm going to call it a day. The Fundamentals/Intermediate/01 - Joins.md, and the Fundamentals/README.md files please.
+
+## ChatGPT:
+
+The requested documentation update covers the current JOIN learning state, the Intermediate JOINs lesson, and the Fundamentals index. The actual existing GitHub filename is Data Analytics/SQL/Fundamentals/Intermediate/01 - JOINs.md (capitalization as stored in GitHub). The Fundamentals README did not exist at the requested path and is being created as a new index.
