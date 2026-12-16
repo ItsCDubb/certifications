@@ -2,84 +2,88 @@
 
 ## Current State
 
-**Last updated:** 12-13-2026  
-**Active workstream:**  
-**Status:**
+**Last updated:** 12-16-2026
+**Active workstream:** Alex The Analyst — Data Analyst Bootcamp (MySQL)
+**Current lesson:** MySQL JOINs
+**Status:** Classroom environment started; ready to continue the JOINs lesson.
 
-- **Website repository:**
-- **Host repository path:**
-- **Active container:**
-- **Preserved container:**
-- **Frontend startup:**
-- **Frontend host mapping and check:**
-- **Local hostname observation:**
+### Data Analytics coursework
 
-### Run the local environment
+- Following the **Alex The Analyst Data Analyst Bootcamp**.
+- Currently working through MySQL, having covered basic SELECT queries, WHERE conditions, comparison operators, LIKE, GROUP BY, aggregate functions, ORDER BY, LIMIT, and the distinction between WHERE and HAVING.
+- The current lesson/workstream is **MySQL JOINs**.
+- Learning approach: understand what each clause does and why, rather than memorizing query patterns. Explain misunderstandings directly and with simple examples when useful.
+- The classroom database is `Parks_and_Recreation`; the employee tables used in earlier exercises include `employee_demographics` and `employee_salary`.
+- Continue from the JOINs lesson. Do not restart earlier lessons unless requested.
 
-Run these commands from the website repository directory. Keep the backend bound to the host loopback address.
+### Classroom MySQL environment
 
-**Normal startup when the container already exists:**
+**Container:** `alex-mysql`  
+**Runtime:** Podman (rootless)  
+**Database:** `Parks_and_Recreation`  
+**Host port mapping:** `127.0.0.1:3306:3306`
 
-```bash
-cd "/run/media/chris/Storage/git/Taiborne Group, LLC/Lumetis, LLC/Lumetis/lumetis-main"
+#### Start the environment after shutting down the computer
 
-# Check whether the container is already running.
-podman ps -a --filter name=lumetis-dev
-
-# Run this only if lumetis-dev is stopped; it starts Vite and runs predev.
-podman start lumetis-dev
-
-# Start Decap only if it is not already listening (8081 = hex 1F91).
-podman exec lumetis-dev sh -c \
-  'cat /proc/net/tcp /proc/net/tcp6 | grep -qi ":1F91 .* 0A"'
-# If that check finds no listener, run:
-podman exec -d lumetis-dev \
-  node node_modules/@decap/cli/dist/cli.cjs dev --host 0.0.0.0
-```
-
-Do not run `podman start` against a container that is already running, and do not launch a second Decap process when the 8081 listener is already present.
-
-**If the container does not exist and needs to be recreated** (the backup container is separate; do not overwrite it):
+Run these commands in the terminal, in order:
 
 ```bash
-cd "/run/media/chris/Storage/git/Taiborne Group, LLC/Lumetis, LLC/Lumetis/lumetis-main"
+# Start the user Podman socket.
+systemctl --user start podman.socket
 
-podman run -d \
-  --name lumetis-dev \
-  --network pasta \
-  -p 0.0.0.0:5173:8080 \
-  -p 127.0.0.1:8081:8081 \
-  -v "$PWD:/workspace:rw,Z" \
-  -w /workspace \
-  docker.io/oven/bun:latest \
-  bun run dev -- --host 0.0.0.0
+# Start the existing MySQL classroom container.
+podman start alex-mysql
 
-podman exec -d lumetis-dev \
-  node node_modules/@decap/cli/dist/cli.cjs dev --host 0.0.0.0
+# Confirm the container is running.
+podman ps
 ```
 
-**Verify both services:**
+The `alex-mysql` container should appear in the output of `podman ps`.
+
+#### Connect to MySQL
 
 ```bash
-podman ps --filter name=lumetis-dev
-
-# Frontend should return HTTP 200.
-curl -I --max-time 5 http://127.0.0.1:5173/
-
-# Proxy root is not a defined API route; an Express 404 is expected.
-curl -i --max-time 5 http://127.0.0.1:8081/
-
-# Confirm the proxy listener inside the container (1F91 is hexadecimal port 8081).
-podman exec lumetis-dev sh -c \
-  'cat /proc/net/tcp /proc/net/tcp6 | grep -i ":1F91" || true'
+podman exec -it alex-mysql mysql -uroot -p
 ```
 
-Then open:
+Enter the MySQL root password when prompted. The `-p` option prompts securely; do not omit it.
 
-- Website: `http://127.0.0.1:5173/`
-- Decap admin: `http://127.0.0.1:5173/admin/`
+#### Select and verify the classroom database
 
-The Decap CLI launched with `podman exec -d` is a separate process; starting/restarting the container starts Vite but does not automatically start that detached proxy process. Run the `podman exec -d` command after each container start. No persistent combined startup script or package change has been made.
+Run these commands after connecting to the MySQL prompt:
+
+```sql
+SHOW DATABASES;
+USE Parks_and_Recreation;
+SHOW TABLES;
+```
+
+To leave the MySQL prompt:
+
+```sql
+exit;
+```
+
+#### Useful recovery checks
+
+If `podman start alex-mysql` reports that the container is already running, do not try to start a second container. Check it with:
+
+```bash
+podman ps -a --filter name=alex-mysql
+```
+
+If the container is stopped, start the existing container with `podman start alex-mysql`. Do not recreate it or remove its volume as a routine startup step; the existing container and its database storage should be preserved.
+
+### Other project context
+
+- **Website repository:** `ItsCDubb/lumetis-main`
+- **Host repository path:** `/run/media/chris/Storage/git/Taiborne Group, LLC/Lumetis, LLC/Lumetis/lumetis-main`
+- **Active container:** `lumetis-dev`
+- **Preserved container:** backup container (do not overwrite)
+- **Frontend startup:** `podman start lumetis-dev` only when it is stopped; Vite runs `predev`.
+- **Frontend host mapping and check:** `0.0.0.0:5173:8080`; verify with `curl -I --max-time 5 http://127.0.0.1:5173/`.
+- **Decap proxy:** host-published on loopback at port 8081; start its detached process after each container start only if it is not already listening.
+- **Local hostname observation:** not recorded.
 
 ### Decisions locked in
 
@@ -112,17 +116,18 @@ The Decap CLI launched with `podman exec -d` is a separate process; starting/res
 
 ### Next steps
 
-1. Next session, verify whether Decap actually loads collection entries through the local backend. Do not repeat the already successful OPTIONS/POST connectivity check without a specific reason.
-2. Diagnose Netlify OAuth independently, then test publishing to the `development` branch and verify the site build/deploy path.
-3. After the publishing pipeline is understood, return to the actual business objective: finalize the site content/positioning and the entry-level diagnostic offer, rather than spending more time polishing development infrastructure.
+1. Continue the Alex The Analyst bootcamp with the MySQL JOINs lesson.
+2. Use the classroom startup and connection commands above after each full computer shutdown.
+3. Update the Data Analytics coursework notes as new SQL concepts are covered; preserve useful explanations and corrections to earlier misunderstandings.
+4. In a separate workstream, resume the website publishing investigation from the open questions above when appropriate.
 
 ### Session boundary
 
-This update records the work completed on **2026-12-13**. The full historical conversation context remains below this section, unchanged. The root cause of the container startup failure was SELinux label mismatch; the private `:Z` bind mount fixed it. The Vite frontend is confirmed running with HTTP 200, the Decap proxy is confirmed listening and reachable from the host, and the admin interface opens. The browser's OPTIONS preflight returned 204 and its POST to `/api/v1` returned 200 OK, confirming browser-to-proxy API communication. Collection-data loading, Netlify OAuth, and end-to-end publishing remain unverified. The Git working tree is clean, and local `development` matches `origin/development`.
+This update records the Data Analytics coursework state as of **2026-12-16**. The MySQL classroom container `alex-mysql` has been started for the current session. The startup commands above are the commands provided for subsequent sessions. The current lesson is MySQL JOINs; the conversation context/history can be appended or refreshed separately without replacing this current-state record.
 
 ### Pointers
 
-- **Full historical discussion:** `Conversation Context` below; preserved without modification.
+- **Full historical discussion:** `Conversation Context` below; preserve it when updating this current-state section.
 - **Website repository:** `ItsCDubb/lumetis-main` — work on `development`, leave `main` untouched.
 - **Context repository:** `ItsCDubb/lumetis-context`, branch `main`.
 - **Publishing requirements:** Write when available (typically Sunday), schedule for the 1st or 15th, publish automatically, avoid a recurring CMS subscription, and retain ownership of Markdown content.
