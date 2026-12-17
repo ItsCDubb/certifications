@@ -90,6 +90,14 @@ The certification-level README should explain:
 
 ## Data Analytics Learning & Practice
 
+Data Analytics learning notes and practical SQL work are maintained in the dedicated workspace:
+
+- [Data Analytics context and current learning state](Data%20Analytics/Context-Data-Analytics.md)
+- [SQL learning index](Data%20Analytics/SQL/README.md)
+- [SQL Fundamentals index](Data%20Analytics/SQL/Fundamentals/README.md)
+
+The SQL curriculum is organized by learning level, with Beginner foundations followed by Intermediate topics such as JOINs and UNIONs. Lesson documents emphasize clear explanations, examples, common mistakes, and the reasoning behind query behavior.
+
 Data Analytics is a core area of this repository. Documentation should capture the complete analytical process—not just the use of a particular tool.
 
 ### Current Learning Program: 2026 Data Analyst Bootcamp
