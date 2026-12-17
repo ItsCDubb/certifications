@@ -2,26 +2,28 @@
 
 ## Current State
 
-**Last updated:** 12-16-2026
+**Last updated:** 12-17-2026
 **Active workstream:** Alex The Analyst — Data Analyst Bootcamp (MySQL)
-**Current lesson:** MySQL JOINs — INNER, LEFT, RIGHT, and SELF JOIN
-**Status:** Classroom environment is running. The JOINs lesson is underway; the four JOIN types have been introduced and their row-selection behavior reviewed. No formal practice exercises have yet been completed in the Intermediate JOINs document.
+**Current lesson:** MySQL UNIONs
+**Status:** The Intermediate JOINs lesson is complete and documented. UNIONs is the current topic. The foundational UNIONs reference has been added to the Intermediate lesson document, but the course-specific walkthrough, questions, and practice are still in progress. Do not mark UNIONs complete yet.
 
 ### Data Analytics coursework
 
 - Following the Alex The Analyst Data Analyst Bootcamp, using the bite-sized 2023 lesson playlist as the primary lesson structure and the 2026 bootcamp as supplementary curriculum.
 - Currently working through MySQL Intermediate topics.
 - Beginner SQL topics covered include statements and syntax, databases and tables, SELECT/FROM, WHERE, comparison operators, LIKE, GROUP BY, aggregate functions, ORDER BY, HAVING vs. WHERE, LIMIT, and aliasing.
-- Current topic: JOINs — INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN.
-- JOINs learning so far:
+- JOINs lesson completed: INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN.
+- JOINs learning captured:
   - A JOIN combines rows from tables using a relationship defined by an ON condition.
   - INNER JOIN returns rows with matching join-key values in both tables.
   - LEFT JOIN preserves every row from the left table and supplies NULL for unmatched right-side columns.
   - RIGHT JOIN preserves every row from the right table and supplies NULL for unmatched left-side columns.
   - SELF JOIN joins one table to another reference of itself, typically using aliases to distinguish the two roles.
   - The left and right sides are determined by table order in the query.
+- Current topic: UNIONs. The foundational reference document now covers what UNION does, how it differs from JOIN, the requirements for combining SELECT results, UNION versus UNION ALL, duplicate handling, ORDER BY placement, and WHERE clauses in the individual SELECT statements.
+- UNIONs documentation is a starting reference, not evidence that the lesson or topic is complete. Add the actual course examples, questions, practice, misunderstandings, and corrections as they are worked through.
 - A recent syntax issue was caused by omitting the semicolon after USE Parks_and_Recreation. The JOIN syntax itself was valid. In MySQL, the semicolon terminates the USE statement before the following SELECT.
-- The classroom tables used for JOIN practice are employee_demographics and employee_salary. Do not assume illustrative sample rows or columns (such as manager_id) exist in the actual dataset unless verified.
+- The classroom tables used for SQL practice include employee_demographics, employee_salary, and parks_departments. Do not assume illustrative sample rows or columns (such as manager_id) exist in the actual dataset unless verified.
 - Learning approach: understand what each clause does and why, rather than memorizing query patterns. Explain misunderstandings directly and with simple examples when useful.
 - Document only concepts that have actually been covered. Preserve the reasoning, examples, mistakes, and corrections that helped understanding; do not prematurely write future lessons.
 
@@ -29,7 +31,9 @@
 
 **Container:** alex-mysql  
 **Runtime:** Podman (rootless)  
+**MySQL version:** 8.0.46  
 **Database:** Parks_and_Recreation  
+**SQL client:** DBeaver Community Edition  
 **Host port mapping:** 127.0.0.1:3306:3306
 
 #### Start the environment after shutting down the computer
