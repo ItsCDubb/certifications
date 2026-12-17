@@ -6919,3 +6919,89 @@ We're documenting knowledge, not transcribing tutorials.
 And we're not moving forward simply because a lesson is finished. We're moving forward because the concepts make sense.
 
 I'm caught up, and I'm ready for UNIONs whenever you are. 😁📊
+
+## Me:
+
+I updated or created new files. Can you update the `README.md` in `ItsCDubb/certifications` is updated as well as the one in `ItsCDubb/certifications/Data Analytics/SQL/Readme` is also updated? Then make sure that `ItsCDubb/certifications/Data Analytics/SQL/02 - UNIONs.md` is also updated as well
+
+## ChatGPT:
+
+Good news, Chris! I've updated the documentation directly on GitHub, committed the changes to `main`, and fetched everything again to verify it. ✅
+
+I also found one small path discrepancy and corrected course without creating duplicate files.
+
+### **Files updated**
+
+**1. Repository README**
+
+Verified
+
+[Open README.md](https://github.com/ItsCDubb/certifications/blob/main/README.md?utm_source=chatgpt.com)
+
+Added navigation to the Data Analytics context, SQL learning index, and SQL Fundamentals. Also clarified the Beginner-to-Intermediate learning structure.
+
+**2. SQL README**
+
+Verified
+
+[Open SQL README](https://github.com/ItsCDubb/certifications/blob/main/Data%20Analytics/SQL/README.md?utm_source=chatgpt.com)
+
+Updated:
+
+- MySQL classroom environment.
+- Podman container information.
+- Beginner lesson index.
+- Intermediate JOINs and UNIONs.
+- Difference between JOINs and UNIONs.
+
+**3. Fundamentals README**
+
+Verified
+
+[Open Fundamentals README](https://github.com/ItsCDubb/certifications/blob/main/Data%20Analytics/SQL/Fundamentals/README.md?utm_source=chatgpt.com)
+
+Added the second Intermediate lesson and clarified the progression.
+
+**4. UNIONs lesson**
+
+Verified
+
+[Open 02 - UNIONs.md](https://github.com/ItsCDubb/certifications/blob/main/Data%20Analytics/SQL/Fundamentals/Intermediate/02%20-%20UNIONs.md?utm_source=chatgpt.com)
+
+Populated the previously empty document with:
+
+- What UNION does.
+- UNION vs. JOIN.
+- Requirements for UNION.
+- UNION vs. UNION ALL.
+- Duplicate handling.
+- ORDER BY with UNION.
+- WHERE clauses in individual SELECT statements.
+- Common mistakes and examples.
+
+### **One path correction**
+
+You referenced:
+
+`Data Analytics/SQL/02 - UNIONs.md`
+
+The actual file you created is:
+
+`Data Analytics/SQL/Fundamentals/Intermediate/02 - UNIONs.md`
+
+I preserved your existing structure rather than creating another copy in the SQL root directory.
+
+### **Commit records**
+
+| File                | Commit    |
+| ------------------- | --------- |
+| Repository README   | `49210bf` |
+| SQL README          | `7996ef1` |
+| Fundamentals README | `0452457` |
+| UNIONs lesson       | `d4c0fd5` |
+
+**Everything was fetched again after committing.** The files exist, the lesson is populated, and the indexes point to the correct Intermediate location.
+
+One important thing: I kept the UNIONs document focused on the foundational concepts. As you work through Alex's lesson, we'll incorporate your actual questions, examples, discoveries, and misunderstandings.
+
+We're building learning material that makes SQL understandable to someone who has never touched it before. That's still the standard. 😁
