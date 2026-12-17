@@ -35,7 +35,8 @@ Queries created during exercises should be saved separately so they can be revie
 
 ## Fundamentals — Intermediate
 
-Intermediate topics will be added here as they are covered.
+1. [SQL Joins](Fundamentals/Intermediate/01%20-%20JOINs.md)
+2. [SQL Unions](Fundamentals/Intermediate/02%20-%20UNIONs.md)
 
 ## Exercises
 
