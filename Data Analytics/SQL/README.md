@@ -13,9 +13,11 @@ The goal is to understand what a query does and why it works—not simply to col
 
 ## Current learning environment
 
-- **Database:** MySQL
+- **Database:** MySQL 8.0.46
+- **Runtime:** Podman (rootless), using the existing `alex-mysql` classroom container
 - **SQL client:** DBeaver Community Edition
-- **Practice database:** Parks and Recreation
+- **Practice database:** `Parks_and_Recreation`
+- **Practice tables:** `employee_demographics`, `employee_salary`, and `parks_departments`
 
 ## Learning approach
 
@@ -35,8 +37,10 @@ Queries created during exercises should be saved separately so they can be revie
 
 ## Fundamentals — Intermediate
 
-1. [SQL Joins](Fundamentals/Intermediate/01%20-%20JOINs.md)
-2. [SQL Unions](Fundamentals/Intermediate/02%20-%20UNIONs.md)
+1. [SQL JOINs](Fundamentals/Intermediate/01%20-%20JOINs.md) — combining related rows from tables.
+2. [SQL UNIONs](Fundamentals/Intermediate/02%20-%20UNIONs.md) — combining the result sets of multiple SELECT statements.
+
+**JOINs vs. UNIONs:** JOINs combine columns from related rows side by side; UNIONs append compatible result rows vertically into one result set. See the individual lessons for examples and requirements.
 
 ## Exercises
 
