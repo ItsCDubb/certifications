@@ -22,9 +22,10 @@ Core SQL foundations and query structure.
 
 More advanced querying techniques introduced after the beginner foundations.
 
-1. [JOINs](Intermediate/01%20-%20JOINs.md)
+1. [JOINs](Intermediate/01%20-%20JOINs.md) — INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN.
+2. [UNIONs](Intermediate/02%20-%20UNIONs.md) — combining compatible result sets with UNION and UNION ALL.
 
-Current JOIN coverage: INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN. Lessons should be expanded as concepts are taught and practiced.
+JOINs and UNIONs solve different problems: JOINs combine related columns across tables; UNIONs append rows from separate query results. The lesson documents capture the concepts as they are covered and practiced.
 
 ## Documentation approach
 
