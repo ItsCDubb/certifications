@@ -2,39 +2,70 @@
 
 ## Current State
 
-**Last updated:** 12-17-2026
-**Active workstream:** Alex The Analyst — Data Analyst Bootcamp (MySQL)
-**Current lesson:** MySQL UNIONs
-**Status:** The Intermediate JOINs lesson is complete and documented. UNIONs is the current topic. The foundational UNIONs reference has been added to the Intermediate lesson document, but the course-specific walkthrough, questions, and practice are still in progress. Do not mark UNIONs complete yet.
+**Last updated:** 2026-12-18  
+**Active workstream:** Alex The Analyst — Data Analyst Bootcamp (MySQL)  
+**Current topic:** String Functions  
+**Current lesson status:** In progress. JOINs and UNIONs have been documented. String Functions exercises 01–03 have been completed; Exercise 04 (SUBSTRING) has been introduced and is the next practical exercise to finish.
 
-### Data Analytics coursework
+### Learning direction
 
-- Following the Alex The Analyst Data Analyst Bootcamp, using the bite-sized 2023 lesson playlist as the primary lesson structure and the 2026 bootcamp as supplementary curriculum.
-- Currently working through MySQL Intermediate topics.
-- Beginner SQL topics covered include statements and syntax, databases and tables, SELECT/FROM, WHERE, comparison operators, LIKE, GROUP BY, aggregate functions, ORDER BY, HAVING vs. WHERE, LIMIT, and aliasing.
-- JOINs lesson completed: INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN.
-- JOINs learning captured:
-  - A JOIN combines rows from tables using a relationship defined by an ON condition.
-  - INNER JOIN returns rows with matching join-key values in both tables.
-  - LEFT JOIN preserves every row from the left table and supplies NULL for unmatched right-side columns.
-  - RIGHT JOIN preserves every row from the right table and supplies NULL for unmatched left-side columns.
-  - SELF JOIN joins one table to another reference of itself, typically using aliases to distinguish the two roles.
-  - The left and right sides are determined by table order in the query.
-- Current topic: UNIONs. The foundational reference document now covers what UNION does, how it differs from JOIN, the requirements for combining SELECT results, UNION versus UNION ALL, duplicate handling, ORDER BY placement, and WHERE clauses in the individual SELECT statements.
-- UNIONs documentation is a starting reference, not evidence that the lesson or topic is complete. Add the actual course examples, questions, practice, misunderstandings, and corrections as they are worked through.
-- A recent syntax issue was caused by omitting the semicolon after USE Parks_and_Recreation. The JOIN syntax itself was valid. In MySQL, the semicolon terminates the USE statement before the following SELECT.
-- The classroom tables used for SQL practice include employee_demographics, employee_salary, and parks_departments. Do not assume illustrative sample rows or columns (such as manager_id) exist in the actual dataset unless verified.
-- Learning approach: understand what each clause does and why, rather than memorizing query patterns. Explain misunderstandings directly and with simple examples when useful.
-- Document only concepts that have actually been covered. Preserve the reasoning, examples, mistakes, and corrections that helped understanding; do not prematurely write future lessons.
+- Alex The Analyst's 2023 Data Analyst playlist is the primary, bite-sized lesson sequence.
+- The 2026 Data Analyst Bootcamp is supplementary material.
+- Additional planned resources include Coding Temple's free Data Analytics course, Analyst Builder practice, SQLBolt and other SQL tutorials, followed by more Python and applied dataset work through resources such as Kaggle.
+- The focus is understanding the concepts and applying them, not rushing through course completion.
+
+### MySQL learning progress
+
+**Beginner topics covered**
+- SQL statements and syntax, statement termination, and the role of semicolons.
+- Databases and tables; selecting a default database with `USE`.
+- `SELECT` and `FROM`, selecting individual columns, and using `*`.
+- `WHERE`, comparison operators, logical operators, and `LIKE` pattern matching.
+- `GROUP BY`, aggregate functions, and `ORDER BY`.
+- `HAVING` versus `WHERE`, including why row filters and aggregate filters serve different purposes.
+- `LIMIT` and column/table aliases.
+
+**Intermediate topics**
+- **JOINs — documented:** INNER JOIN, LEFT JOIN, RIGHT JOIN, and SELF JOIN. The key concept is how each JOIN type determines which rows are retained when tables are related through an `ON` condition.
+- **UNIONs — documented:** UNION combines compatible SELECT result sets vertically; UNION removes duplicate rows by default, while UNION ALL retains them. The SELECT statements must return the same number of columns in compatible corresponding positions.
+- **String Functions — in progress:** exercises 01–03 are complete. Exercise 04 introduces SUBSTRING and still needs practical completion.
+
+### String Functions: what has been practiced
+
+| Function or concept | Progress | What was learned |
+| --- | --- | --- |
+| `CONCAT()` | Practiced | Combines text values, such as first and last names. |
+| `UPPER()` | Practiced | Converts text to uppercase in the query result. |
+| `LOWER()` | Practiced | Converts text to lowercase in the query result. |
+| Aliases | Practiced | Gives calculated expressions readable output column names. |
+| `REPLACE()` | Practiced | Replaces every matching occurrence of text in the returned expression; it does not update the stored row. |
+| `LOCATE()` | Practiced | Returns the one-based position of the first occurrence of the search text; returns 0 when no match is found. |
+| `SUBSTRING()` | Introduced; practice pending | Extracts text from a starting position. The length argument can be omitted to return the remainder of the string. |
+
+Important learning points and corrections:
+
+- A comma is required between every expression in the SELECT list, whether it is a regular column or a function call.
+- Functions in a SELECT statement transform the returned value; they do not modify the underlying table unless an UPDATE statement is used.
+- `LOCATE('a', first_name)` searches for the first lowercase `a` and returns its position. For example, `LOCATE('a', 'banana')` returns 2; a missing match returns 0.
+- MySQL string positions in functions such as SUBSTRING and LOCATE begin at 1. This differs from zero-based indexing commonly used by programming languages such as Python and JavaScript.
+- For `SUBSTRING(first_name, 1, 3)`, the third argument specifies the maximum number of characters to return. If the length is omitted, `SUBSTRING(first_name, 1)` returns the text from the first character through the end of the string. This also naturally handles names shorter than a requested maximum length.
+- The current practical challenge is to return `first_name`, `last_name`, and the first three characters of `first_name` as `name_prefix`.
+
+### Next steps
+
+1. Complete and review the SUBSTRING exercise.
+2. Continue with the next String Functions lesson material only as it is covered.
+3. Update the String Functions notes and this Current State section as practical work is completed.
+4. Keep the lesson index synchronized with the actual files and their progress.
 
 ### Classroom MySQL environment
 
-**Container:** alex-mysql  
-**Runtime:** Podman (rootless)  
-**MySQL version:** 8.0.46  
-**Database:** Parks_and_Recreation  
-**SQL client:** DBeaver Community Edition  
-**Host port mapping:** 127.0.0.1:3306:3306
+- **Container:** `alex-mysql`
+- **Runtime:** Podman (rootless)
+- **MySQL version:** 8.0.46
+- **Database:** `Parks_and_Recreation`
+- **SQL client:** DBeaver Community Edition
+- **Host port mapping:** `127.0.0.1:3306:3306`
 
 #### Start the environment after shutting down the computer
 
@@ -51,19 +82,17 @@ podman start alex-mysql
 podman ps
 ```
 
-The alex-mysql container should appear in the output of podman ps.
-
 #### Connect to MySQL
 
 ```bash
 podman exec -it alex-mysql mysql -uroot -p
 ```
 
-Enter the MySQL root password when prompted. The -p option prompts securely; do not omit it.
+Enter the MySQL root password when prompted.
 
 #### Select and verify the classroom database
 
-Run these commands after connecting to the MySQL prompt:
+Run these commands at the MySQL prompt:
 
 ```sql
 SHOW DATABASES;
@@ -77,15 +106,15 @@ To leave the MySQL prompt:
 exit;
 ```
 
-#### Useful recovery checks
+#### Recovery checks
 
-If podman start alex-mysql reports that the container is already running, do not try to start a second container. Check it with:
+If the container may already be running, inspect it:
 
 ```bash
 podman ps -a --filter name=alex-mysql
 ```
 
-If the container is stopped, start the existing container with podman start alex-mysql. Do not recreate it or remove its volume as a routine startup step; the existing container and its database storage should be preserved.
+If it is stopped, start the existing container with `podman start alex-mysql`. Do not recreate the container or remove its storage volume as a routine startup step; preserve the existing classroom database.
 
 <!-- ================= END CURRENT STATE ================= -->
 
