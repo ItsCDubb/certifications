@@ -1,248 +1,125 @@
 # Certifications & Applied Learning
 
-A version-controlled knowledge base for professional certifications, structured learning, technical notes, practical exercises, experiments, and reusable implementation patterns.
+A version-controlled knowledge base for professional development, structured learning, technical notes, practical exercises, and applied projects.
 
-This repository records both **what I learn** and **how I apply it**. Certifications provide structure and validation; the notes, exercises, and projects capture the practical knowledge developed along the way.
+This repository records both **what I learn** and **how I apply it**. Certifications provide structure and validation; notes, exercises, and projects capture the practical understanding developed along the way.
 
 ## Purpose
 
-The goal is to build a durable, searchable body of knowledge across technology disciplines, including:
+The repository supports learning across several technology disciplines:
 
-- **Data Analytics:** working with data to answer questions, identify patterns, communicate findings, and support better decisions.
-- **Artificial Intelligence:** understanding AI capabilities, limitations, practical use cases, and responsible implementation.
-- **Machine Learning & Data Science:** developing an understanding of statistical methods, predictive techniques, model evaluation, and data-driven systems.
-- **Software Engineering & Technology:** documenting engineering concepts, tools, architectures, and implementation practices.
-- **Cloud & Infrastructure:** learning the platforms and systems used to build, deploy, integrate, and operate technology solutions.
-- **Automation & Integration:** identifying repeatable processes and applying technology to make them more reliable and efficient.
+- **Data Analytics:** using data to investigate questions, identify patterns, communicate findings, and support better decisions.
+- **Artificial Intelligence:** understanding AI capabilities, limitations, practical applications, and responsible implementation.
+- **Software Engineering:** documenting programming, architecture, development practices, and engineering concepts.
+- **Cloud & Infrastructure:** learning the platforms and systems used to build, deploy, integrate, and operate technology.
+- **Automation & Integration:** understanding repeatable processes and applying technology to make them more reliable and efficient.
+- **Machine Learning & Data Science:** developing knowledge of statistical methods, predictive techniques, model evaluation, and data-driven systems.
 
-The repository can grow into additional disciplines as learning goals evolve. Its organization should reflect the work being done rather than force every subject into an AI-only structure.
+The organization should reflect the learning taking place. It should not force every subject into the same course structure.
 
-## What This Repository Contains
+## Repository contents
 
-The repository is intended to hold several kinds of material:
+| Material | Purpose |
+| --- | --- |
+| Certifications and courses | Track structured learning, progress, and completion |
+| Learning notes | Explain concepts, terminology, and important takeaways |
+| Practical exercises | Preserve queries, code, experiments, and results |
+| Projects | Demonstrate how concepts are applied |
+| Resources | Keep useful references, documentation, and learning materials |
+| Reusable patterns | Capture approaches that can be applied to future work |
 
-| Category               | What it captures                                                             |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| Certifications         | Course progress, completion records, credentials, and supporting information |
-| Learning notes         | Concepts, explanations, terminology, and important takeaways                 |
-| Practical exercises    | Exercises completed while learning, including the approach and results       |
-| Data analysis          | Data preparation, exploration, analysis, visualization, and interpretation   |
-| Projects & experiments | Applied work that tests concepts against practical problems                  |
-| Workflows              | Repeatable processes, methods, and technical procedures                      |
-| Resources              | Useful references, documentation, datasets, and learning materials           |
-| Reusable patterns      | Techniques and approaches that can be applied in future work                 |
-
-Not every certification needs every category. Documentation should match the actual course and work completed.
-
-## Repository Organization
-
-Top-level directories organize learning by subject area or provider, depending on the material:
+## Repository structure
 
 ```text
-Certifications/
+certifications/
 ├── AI/
-├──── Anthropic/
-├────── Claude/
-├──────── Claude 101/
-├────────── Images/
-├──────── Claude Code 101/
-├────────── Images/
-├──── Google/
-├──── Microsoft/
-├──── NVIDIA/
-├──── OpenAI/
+│   └── Anthropic/
+│       └── Claude/
+│           ├── Claude 101/
+│           └── Claude Code 101/
 ├── Data Analytics/
-├──── Alex The Analyst/
-├────── MySQL/
-├──────── Exercises/
-├──────── Fundamentals/
-├──────── README.md
-├──── Context-Data-Analytics.md
-└── Shared/
+│   ├── Alex The Analyst/
+│   │   └── MySQL/
+│   │       ├── Exercises/
+│   │       ├── Fundamentals/
+│   │       │   ├── Beginner/
+│   │       │   └── Intermediate/
+│   │       └── README.md
+│   ├── Context-Data-Analytics.md
+│   └── README.md
 └── README.md
-
 ```
 
-- **Subject directories** organize work that spans providers or belongs to a broader discipline.
-- **Provider directories** organize certifications and learning material associated with a specific organization.
-- **Shared/** contains knowledge, references, and reusable material that applies across multiple subjects or certifications.
+Directories should be added when they provide a useful place for real material. Empty or speculative categories are not required.
 
-As the repository grows, directories can be added or reorganized when doing so makes the material easier to navigate.
+## Current learning direction: Data Analytics
 
-## Certification Structure
+Data Analytics is the active learning workstream. The goal is to build a solid foundation before moving too quickly into additional tools or advanced topics.
 
-Each certification or substantial course should have its own directory. Use a structure appropriate to the course rather than requiring every course to follow an identical template.
+The current learning sequence is:
 
-A suggested starting point:
+1. **Alex The Analyst — 2023 Data Analyst playlist:** the primary, bite-sized lesson sequence.
+2. **Alex The Analyst — 2026 Data Analyst Bootcamp:** supplementary material that broadens the curriculum.
+3. **Coding Temple — Data Analytics:** additional structured instruction and practice.
+4. **Analyst Builder:** practical exercises across SQL, Python, and other analytics technologies.
+5. **SQL practice:** continue building query fluency through the course lessons and resources such as SQLBolt and SQL tutorials.
+6. **Python and data analysis:** build on the SQL foundation, including practical work with datasets such as those available through Kaggle.
 
-```text
-Certification/
-├── README.md
-├── 01 - Module Name.md
-├── 02 - Module Name.md
-├── 03 - Module Name.md
-├── exercises/
-├── projects/
-├── datasets/
-├── notebooks/
-└── images/
-```
+This is a learning plan, not a claim that every course or tool has been completed. Progress should be recorded as the work is actually done.
 
-Not every directory is required. Create only what the course or practical work needs.
+### Current SQL work
 
-The certification-level README should explain:
+The current SQL environment uses MySQL 8.0.46, a rootless Podman container named `alex-mysql`, and DBeaver Community Edition.
 
-- Certification or course name and issuing organization.
-- Course or certification objectives.
-- Current status and completion information, when applicable.
-- Modules or major subject areas.
-- Tools, platforms, and technologies used.
-- Practical exercises and projects.
-- Relevant resources and references.
-- Key takeaways and areas for further study.
+The practice database is `Parks_and_Recreation`. SQL notes and exercises are maintained under:
 
-## Data Analytics Learning & Practice
+- [MySQL learning index](Data%20Analytics/Alex%20The%20Analyst/MySQL/README.md)
+- [MySQL Fundamentals](Data%20Analytics/Alex%20The%20Analyst/MySQL/Fundamentals/README.md)
+- [Parks and Recreation exercises](Data%20Analytics/Alex%20The%20Analyst/MySQL/Exercises/Parks%20and%20Recreation/README.md)
+- [Data Analytics learning context and current state](Data%20Analytics/Context-Data-Analytics.md)
 
-Data Analytics learning notes and practical SQL work are maintained in the dedicated workspace:
+The SQL progression currently includes beginner foundations, JOINs, UNIONs, and String Functions. String Functions is in progress; its status should not be confused with completion of the lesson or independent mastery.
 
-- [Data Analytics context and current learning state](Data%20Analytics/Context-Data-Analytics.md)
-- [SQL learning index](Data%20Analytics/SQL/README.md)
-- [SQL Fundamentals index](Data%20Analytics/SQL/Fundamentals/README.md)
+## Documentation standards
 
-The SQL curriculum is organized by learning level, with Beginner foundations followed by Intermediate topics such as JOINs and UNIONs. Lesson documents emphasize clear explanations, examples, common mistakes, and the reasoning behind query behavior.
+- Use clear, descriptive filenames.
+- Number lessons when their order matters.
+- Keep one main topic or lesson per document where practical.
+- Use consistent Markdown headings and fenced code blocks.
+- Use language identifiers for code fences, such as `sql`, `python`, and `bash`.
+- Explain what an example does and why it works.
+- Distinguish illustrative examples from verified results.
+- Record useful mistakes, corrections, and questions.
+- Link to original learning resources when appropriate.
+- Keep practical queries and scripts in the relevant exercise or project directory.
+- Do not include confidential, personally identifiable, or otherwise sensitive data.
 
-Data Analytics is a core area of this repository. Documentation should capture the complete analytical process—not just the use of a particular tool.
+## How to capture a concept
 
-### Current Learning Program: 2026 Data Analyst Bootcamp
+For each important concept, aim to explain:
 
-The current Data Analytics learning path is the **2026 FREE Data Analyst Bootcamp [24 Hours+] for FREE | SQL, Excel, Python, Power BI, GitHub, AWS**, created by Alex The Analyst (Alex Freberg).
+1. **What is it?** Define it in clear language.
+2. **Why does it matter?** Identify the problem it addresses.
+3. **How does it work?** Explain the underlying behavior.
+4. **When is it useful?** Describe appropriate situations and constraints.
+5. **What can go wrong?** Record limitations and common mistakes.
+6. **How can it be applied?** Include an example, exercise, or practical use case.
 
-- Course: [2026 FREE Data Analyst Bootcamp](https://www.youtube.com/watch?v=cnjhHZNJEDk)
-- Instructor: Alex The Analyst
-- Video length: approximately 28 hours and 41 minutes.
-- Suggested pace: approximately six weeks when following the course schedule.
-- Supporting materials: [Instructor's GitHub repositories](https://github.com/AlexTheAnalyst?tab=repositories).
+Not every note needs every section. The structure should help understanding rather than become documentation overhead.
 
-The bootcamp covers the following subjects and practical career activities:
+## Guiding principles
 
-| Subject                   | Learning focus                                                         |
-| ------------------------- | ---------------------------------------------------------------------- |
-| Data Fundamentals         | Data concepts, types, metrics, KPIs, and the analytical process        |
-| MySQL                     | Relational databases, SQL queries, and working with structured data    |
-| Microsoft Excel           | Spreadsheet-based analysis, data cleaning, formulas, and visualization |
-| Tableau                   | Data visualization and business intelligence                           |
-| Microsoft Power BI        | Reporting, dashboards, and business intelligence                       |
-| Python                    | Programming fundamentals applied to data work                          |
-| Pandas                    | Data manipulation and analysis in Python                               |
-| Git & GitHub              | Version control and managing a portfolio of work                       |
-| Portfolio Website         | Presenting projects and analytical work                                |
-| Resume & Interviews       | Communicating skills and preparing for technical interviews            |
-| Microsoft Azure           | Cloud platform concepts and services                                   |
-| Amazon Web Services (AWS) | Cloud platform concepts and services                                   |
-| Databricks                | Data and analytics platform concepts                                   |
-| R Programming             | Statistical programming and data analysis                              |
-| LinkedIn                  | Professional presence and job-search practices                         |
-
-The course is a broad introduction, not a claim of mastery in every listed tool. Record progress and practical ability separately for each subject. Add notes, exercises, and projects as they are completed rather than treating watching a lesson as proof of proficiency.
-
-The instructor has also mentioned possible future additions such as Alteryx, Snowflake, PostgreSQL, DuckDB, and statistics. These are not part of the current published bootcamp scope and should only be added to the learning plan if and when those lessons become available.
-
-Where relevant to the course or project, that process includes:
-
-1. **Problem definition:** understand the question, business context, objectives, and decisions the analysis needs to support.
-2. **Data acquisition:** identify data sources, understand how data was collected, and assess whether it is appropriate for the question.
-3. **Data understanding:** inspect structure, fields, types, distributions, relationships, and data quality.
-4. **Data cleaning and preparation:** address missing values, duplicates, inconsistencies, formatting issues, and other quality concerns; document important decisions.
-5. **Data exploration:** use summaries, queries, comparisons, and visual exploration to identify patterns and generate questions.
-6. **Analysis:** apply appropriate analytical and statistical methods to investigate the problem.
-7. **Visualization:** select charts, tables, and other representations that make the findings understandable.
-8. **Interpretation and communication:** explain what the results mean, what they do not establish, and how they relate to the original question.
-9. **Recommendations and next steps:** identify practical implications, limitations, and opportunities for further analysis.
-
-The exact workflow will vary by project. Not every analysis requires every stage, and the method should be selected based on the problem and the available data.
-
-### Tools and Technologies
-
-Record the tools actually used in each course or project. Depending on the work, these may include:
-
-- Spreadsheets and spreadsheet-based analysis.
-- SQL and relational databases.
-- Python and data analysis libraries.
-- R and statistical computing tools.
-- Data visualization and business intelligence platforms.
-- Notebooks, query environments, and reporting tools.
-
-This is an illustrative list, not a required technology stack. The objective is to understand the analytical concepts and choose tools that are appropriate to the task.
-
-### Data Analysis Documentation Standards
-
-When documenting an analysis:
-
-- State the question or problem being investigated.
-- Identify the source and context of the data.
-- Describe relevant assumptions and data-quality issues.
-- Explain transformations and cleaning decisions.
-- Preserve the reasoning behind analytical choices.
-- Include relevant queries, formulas, code, or methodology.
-- Distinguish observed results from interpretation.
-- Document limitations and potential sources of bias.
-- Connect findings to the original question.
-- Make the work reproducible where practical.
-
-Do not commit confidential, personally identifiable, or otherwise sensitive data. Use appropriately anonymized, synthetic, or public datasets when possible, and respect the terms governing any dataset or source material.
-
-## Documentation Standards
-
-- Keep one certification or substantial course per directory.
-- Use one Markdown document per module or lesson when practical.
-- Give files descriptive names and use consistent numbering for ordered modules.
-- Store images in an `images/` directory alongside the documentation they support.
-- Keep exercises, notebooks, datasets, and project outputs with the relevant course or project.
-- Prefer explanations in your own words over copied course material.
-- Link to original sources when referencing external material.
-- Record the tools and methods actually used; do not imply experience with tools that were not used.
-- Separate course content from personal observations, experiments, and conclusions.
-- Document practical results, including unsuccessful approaches when they provide useful lessons.
-
-## How Knowledge Should Be Captured
-
-For each important concept, aim to answer:
-
-- **What is it?** Define the concept in clear language.
-- **Why does it matter?** Explain the problem it addresses.
-- **How does it work?** Capture the underlying method or process.
-- **When should it be used?** Identify suitable situations and constraints.
-- **What are its limitations?** Document assumptions, trade-offs, and failure conditions.
-- **How can it be applied?** Include an exercise, example, workflow, or practical use case where appropriate.
-
-The goal is understanding and application, not simply accumulating notes.
-
-## Guiding Principles
-
-- Learn by doing.
-- Understand the problem before choosing the tool.
+- Learn by understanding, not just completing lessons.
+- Understand the problem before choosing a tool.
 - Prefer evidence over assumptions.
-- Document decisions, not just procedures.
-- Test concepts against practical examples.
-- Make analysis reproducible where practical.
+- Preserve the reasoning behind decisions.
+- Practice concepts against real or representative problems.
+- Separate what has been covered from what has been practiced and demonstrated.
 - Communicate findings clearly and honestly.
-- Respect data privacy, security, and source requirements.
 - Build reusable knowledge rather than disposable course notes.
-- Improve through iteration.
 
-## Long-Term Vision
+## Long-term objective
 
-This repository is a growing record of professional development and applied technical knowledge.
-
-A completed certification is one milestone. The more valuable outcome is the ability to explain a concept, apply it to a real problem, evaluate the result, and reuse what works.
-
-Over time, the repository should make it easier to:
-
-- Trace the progression of skills and knowledge.
-- Revisit concepts without repeating entire courses.
-- Connect ideas across disciplines.
-- Apply analytical and technical methods to practical problems.
-- Build a library of documented workflows and reusable approaches.
-- Demonstrate learning through practical work as well as credentials.
+A completed course or certification is one milestone. The more valuable outcome is being able to explain a concept, apply it to a problem, evaluate the result, and reuse what works.
 
 **The objective is not to collect certificates. It is to turn learning into capability.**
