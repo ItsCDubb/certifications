@@ -2,41 +2,50 @@
 
 ## Overview
 
-This is the practice database currently being used for hands-on SQL learning.
+This is the practice database used for hands-on SQL learning.
 
-The exercises are intended to reinforce SQL concepts by writing and running queries against a real relational database rather than only reading examples.
+The exercises reinforce SQL concepts by writing and running queries against a relational database rather than only reading examples.
 
 ## Environment
 
-- **Database system:** MySQL
+- **Database system:** MySQL 8.0.46
+- **Runtime:** Podman (rootless), using the existing `alex-mysql` container
 - **SQL client:** DBeaver Community Edition
 - **Database:** `Parks_and_Recreation`
 
-## Current work
+The container startup and connection instructions are maintained in [Data Analytics context](../../../../Context-Data-Analytics.md).
 
-The initial work has focused on connecting to the MySQL database, locating its tables in DBeaver, and running basic SELECT queries.
+## Tables used
 
-A table used in the current exercises is:
+The classroom work has used these tables:
 
 - `employee_demographics`
+- `employee_salary`
+- `parks_departments`
 
-Example query:
+Verify the live schema before relying on a column or example. A column used in a conceptual example is not necessarily present in the classroom database.
 
-```sql
-SELECT *
-FROM Parks_and_Recreation.employee_demographics;
-```
+## Current practice
 
-This returns all columns from the `employee_demographics` table in the `Parks_and_Recreation` database.
+SQL exercises have covered:
+
+- Selecting columns and filtering rows.
+- Grouping and aggregating records.
+- Sorting and limiting results.
+- Joining related tables.
+- Combining SELECT result sets with UNION.
+- Formatting, replacing, locating, and extracting text with string functions.
+
+The current String Functions practice is working with `SUBSTRING()`.
 
 ## Query files
 
 Save reusable or completed SQL scripts in the [Queries](Queries/) directory.
 
-Each saved query should make it clear what it is intended to demonstrate. As the exercises progress, notes can be added here to record the questions explored, concepts practiced, and any important observations.
+Each saved query should make its purpose clear. Where useful, include a short SQL comment explaining the question the query is intended to answer.
 
 ## Learning notes
 
-Concept explanations belong in [SQL Fundamentals](../../Fundamentals/), while this folder records practical work with the sample database.
+Concept explanations belong in the [MySQL Fundamentals](../../Fundamentals/README.md) section.
 
-The aim is to preserve both the query and the reasoning behind it, including mistakes that reveal something useful about SQL syntax or database behaviour.
+This folder records practical work with the sample database. Preserve both the query and the reasoning behind it, including mistakes that reveal something useful about SQL syntax or database behavior.
