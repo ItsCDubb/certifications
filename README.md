@@ -21,16 +21,16 @@ The repository can grow into additional disciplines as learning goals evolve. It
 
 The repository is intended to hold several kinds of material:
 
-| Category | What it captures |
-|---|---|
-| Certifications | Course progress, completion records, credentials, and supporting information |
-| Learning notes | Concepts, explanations, terminology, and important takeaways |
-| Practical exercises | Exercises completed while learning, including the approach and results |
-| Data analysis | Data preparation, exploration, analysis, visualization, and interpretation |
-| Projects & experiments | Applied work that tests concepts against practical problems |
-| Workflows | Repeatable processes, methods, and technical procedures |
-| Resources | Useful references, documentation, datasets, and learning materials |
-| Reusable patterns | Techniques and approaches that can be applied in future work |
+| Category               | What it captures                                                             |
+| ---------------------- | ---------------------------------------------------------------------------- |
+| Certifications         | Course progress, completion records, credentials, and supporting information |
+| Learning notes         | Concepts, explanations, terminology, and important takeaways                 |
+| Practical exercises    | Exercises completed while learning, including the approach and results       |
+| Data analysis          | Data preparation, exploration, analysis, visualization, and interpretation   |
+| Projects & experiments | Applied work that tests concepts against practical problems                  |
+| Workflows              | Repeatable processes, methods, and technical procedures                      |
+| Resources              | Useful references, documentation, datasets, and learning materials           |
+| Reusable patterns      | Techniques and approaches that can be applied in future work                 |
 
 Not every certification needs every category. Documentation should match the actual course and work completed.
 
@@ -40,14 +40,27 @@ Top-level directories organize learning by subject area or provider, depending o
 
 ```text
 Certifications/
-├── README.md
+├── AI/
+├──── Anthropic/
+├────── Claude/
+├──────── Claude 101/
+├────────── Images/
+├──────── Claude Code 101/
+├────────── Images/
+├──── Google/
+├──── Microsoft/
+├──── NVIDIA/
+├──── OpenAI/
 ├── Data Analytics/
-├── Anthropic/
-├── Google/
-├── Microsoft/
-├── NVIDIA/
-├── OpenAI/
+├──── Alex The Analyst/
+├────── MySQL/
+├──────── Exercises/
+├──────── Fundamentals/
+├──────── README.md
+├──── Context-Data-Analytics.md
 └── Shared/
+└── README.md
+
 ```
 
 - **Subject directories** organize work that spans providers or belongs to a broader discipline.
@@ -112,28 +125,27 @@ The current Data Analytics learning path is the **2026 FREE Data Analyst Bootcam
 
 The bootcamp covers the following subjects and practical career activities:
 
-| Subject | Learning focus |
-|---|---|
-| Data Fundamentals | Data concepts, types, metrics, KPIs, and the analytical process |
-| MySQL | Relational databases, SQL queries, and working with structured data |
-| Microsoft Excel | Spreadsheet-based analysis, data cleaning, formulas, and visualization |
-| Tableau | Data visualization and business intelligence |
-| Microsoft Power BI | Reporting, dashboards, and business intelligence |
-| Python | Programming fundamentals applied to data work |
-| Pandas | Data manipulation and analysis in Python |
-| Git & GitHub | Version control and managing a portfolio of work |
-| Portfolio Website | Presenting projects and analytical work |
-| Resume & Interviews | Communicating skills and preparing for technical interviews |
-| Microsoft Azure | Cloud platform concepts and services |
-| Amazon Web Services (AWS) | Cloud platform concepts and services |
-| Databricks | Data and analytics platform concepts |
-| R Programming | Statistical programming and data analysis |
-| LinkedIn | Professional presence and job-search practices |
+| Subject                   | Learning focus                                                         |
+| ------------------------- | ---------------------------------------------------------------------- |
+| Data Fundamentals         | Data concepts, types, metrics, KPIs, and the analytical process        |
+| MySQL                     | Relational databases, SQL queries, and working with structured data    |
+| Microsoft Excel           | Spreadsheet-based analysis, data cleaning, formulas, and visualization |
+| Tableau                   | Data visualization and business intelligence                           |
+| Microsoft Power BI        | Reporting, dashboards, and business intelligence                       |
+| Python                    | Programming fundamentals applied to data work                          |
+| Pandas                    | Data manipulation and analysis in Python                               |
+| Git & GitHub              | Version control and managing a portfolio of work                       |
+| Portfolio Website         | Presenting projects and analytical work                                |
+| Resume & Interviews       | Communicating skills and preparing for technical interviews            |
+| Microsoft Azure           | Cloud platform concepts and services                                   |
+| Amazon Web Services (AWS) | Cloud platform concepts and services                                   |
+| Databricks                | Data and analytics platform concepts                                   |
+| R Programming             | Statistical programming and data analysis                              |
+| LinkedIn                  | Professional presence and job-search practices                         |
 
 The course is a broad introduction, not a claim of mastery in every listed tool. Record progress and practical ability separately for each subject. Add notes, exercises, and projects as they are completed rather than treating watching a lesson as proof of proficiency.
 
 The instructor has also mentioned possible future additions such as Alteryx, Snowflake, PostgreSQL, DuckDB, and statistics. These are not part of the current published bootcamp scope and should only be added to the learning plan if and when those lessons become available.
-
 
 Where relevant to the course or project, that process includes:
 
